@@ -368,17 +368,17 @@
   {
     "roaster": "Big Sur",
     "country": "China",
-    "coffee": "Faysell",
+    "coffee": "Faysel",
     "year": 2026,
     "recordMonth": 12,
     "month": null,
     "origin": "Ethiopia",
     "variety": "",
-    "process": "",
-    "detail": "",
+    "process": "Washed",
+    "detail": "Washed",
     "source": "Personal",
     "city": "Shanghai",
-    "aliases": "Faysel Faysell"
+    "aliases": "Faysell"
   },
   {
     "roaster": "Datura",
