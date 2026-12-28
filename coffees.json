@@ -1371,18 +1371,20 @@
   },
   {
     "roaster": "delicate coffee roasters",
-    "coffee": "Alo – Safo",
+    "coffee": "Alo – Safo Anaerobic Washed",
     "year": 2026,
     "recordMonth": 11,
     "month": null,
     "origin": "Ethiopia",
     "variety": "74158",
-    "process": "",
-    "detail": "",
+    "process": "Washed",
+    "detail": "Anaerobic washed · 96 hours of fermentation before mechanical washing",
     "country": "United States",
     "source": "Order",
     "city": "Chicago",
-    "aliases": "Safo"
+    "aliases": "Safo JARC 74158",
+    "producer": "Tamiru Tadesse",
+    "region": "Alo, Bensa, Sidama"
   },
   {
     "roaster": "delicate coffee roasters",
