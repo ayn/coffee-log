@@ -41,6 +41,10 @@ const usingBrews=()=>params.get('dates')==='brew';
 const dates=a=>usingBrews()?brewDates(a):[a.recordMonth];
 const monthNumber=a=>Math.max(0,...dates(a));
 const field=(a,k)=>k==='month'?months[monthNumber(a)]:a[k]||'Unknown';
+// A blend contributes once to each named origin or variety.
+const labelsFor=(coffee,key)=>coffee.components && (key==='origin'||key==='variety')
+ ? unique(coffee.components.map(part=>part[key]||'Unknown'))
+ : [field(coffee,key)];
 const years=unique(coffees.map(a=>a.year)).sort((a,b)=>b-a);
 const hosted=pageURL.protocol!=='file:';
 const pathYear=hosted && pageURL.pathname.match(/^\/(\d{4})\/?$/)?.[1];
@@ -141,6 +145,7 @@ function tile(a){
  return '<svg aria-hidden="true" class="tile" viewBox="0 0 68 56">'+art+'</svg>';
 }
 const flags={
+ Honduras:'🇭🇳',
  'United States':'🇺🇸', France:'🇫🇷', Czechia:'🇨🇿', Taiwan:'🇹🇼', Belgium:'🇧🇪', Spain:'🇪🇸',
  'South Korea':'🇰🇷', Singapore:'🇸🇬', 'United Kingdom':'🇬🇧', Canada:'🇨🇦', Mexico:'🇲🇽',
  Ecuador:'🇪🇨',Yemen:'🇾🇪',Thailand:'🇹🇭',Rwanda:'🇷🇼',Burundi:'🇧🇮',Brazil:'🇧🇷',Vietnam:'🇻🇳','El Salvador':'🇸🇻',Mexico:'🇲🇽',Indonesia:'🇮🇩',India:'🇮🇳',Panama:'🇵🇦',Ethiopia:'🇪🇹',Colombia:'🇨🇴',China:'🇨🇳',Peru:'🇵🇪','Costa Rica':'🇨🇷',Kenya:'🇰🇪',Ecuador:'🇪🇨',Burundi:'🇧🇮',Guatemala:'🇬🇹'};
@@ -152,9 +157,16 @@ function row(a){
  '<span class="variety">'+esc(a.variety||'—')+'</span>'+badge(a)+'<span class="month">'+(m==='Unknown'?'—':m.slice(0,3))+'</span>'+icon('arrow');
 }
 
+function componentLabel(part){
+ const label=[part.origin,part.name,part.method];
+ if(part.variety&&!part.method.includes(part.variety))label.push(part.variety);
+ return label.join(' · ');
+}
+
 function openCoffee(a){
  const fields={
   'Origin':[a.region,a.origin].filter(Boolean).join(', '),
+  ...Object.fromEntries((a.components||[]).map((part,i)=>['Component '+(i+1),componentLabel(part)])),
   'Roasted in':[a.city,a.country].filter(Boolean).join(', '),
   Variety:a.variety,Process:a.detail||a.process,Producer:a.producer,Harvest:a.harvestMonth?months[a.harvestMonth]+" "+a.harvest:a.harvest,
   Farm:a.farm,'Lot code':a.lotCode,Elevation:a.altitude,Quantity:a.quantity,
@@ -178,15 +190,16 @@ const headings={origin:'Origins',roaster:'Roasters',variety:'Varieties',country:
 function breakdown(records,key){
  const groups=new Map();
  for(const c of records){
-  const name=c[key];
-  if(!name)continue;
-  if(!groups.has(name))groups.set(name,{count:0,country:c.country});
-  const group=groups.get(name);
-  if(key==='country'){
-   group.roasters??=new Set();
-   group.roasters.add(c.roaster);
-   group.count=group.roasters.size;
-  }else group.count++;
+  for(const name of labelsFor(c,key)){
+   if(name==='Unknown')continue;
+   if(!groups.has(name))groups.set(name,{count:0,country:c.country});
+   const group=groups.get(name);
+   if(key==='country'){
+    group.roasters??=new Set();
+    group.roasters.add(c.roaster);
+    group.count=group.roasters.size;
+   }else group.count++;
+  }
  }
  return [...groups].sort(([a,x],[b,y])=>y.count-x.count||byName.compare(a,b));
 }
@@ -223,7 +236,7 @@ function renderReview(records,groups){
  const tally=(n,unit)=>n+' '+unit+(n===1?'':'s');
  const topOrigins=groups.origin.slice(0,3).map(([name])=>name);
  const names=new Intl.ListFormat('en');
- const sets=topOrigins.map(origin=>new Set(records.filter(c=>c.origin===origin).map(c=>c.roaster)));
+ const sets=topOrigins.map(origin=>new Set(records.filter(c=>labelsFor(c,"origin").includes(origin)).map(c=>c.roaster)));
  const shared=sets.length===3?[...sets[0]].filter(r=>sets.every(set=>set.has(r))).sort(byName.compare):[];
  const headline=el('#highlight');
  const tie=shared.length && shared.length<sets[0].size && sets.every(set=>set.size===sets[0].size);
@@ -322,7 +335,7 @@ function render(){
  el('#facets').replaceChildren();el('#active').replaceChildren();
  const f=Object.keys(facets);
  for(const k of f){
-  let values=k==='month'?unique(inYear.flatMap(dates).map(i=>months[i])):unique(inYear.map(a=>field(a,k)));
+  let values=k==='month'?unique(inYear.flatMap(dates).map(i=>months[i])):unique(inYear.flatMap(a=>labelsFor(a,k)));
   if(k==='month')values=months.filter(m=>values.includes(m));else values.sort(byName.compare);
   el('#facets').append(choose(k,k==='month'&&brewMode?'Brew month':facets[k],values));
   if(!params.get(k))continue;
@@ -333,7 +346,17 @@ function render(){
   const clear=document.createElement('button');clear.textContent='Clear all';clear.onclick=clearFilters;el('#active').append(clear);
  }
  const q=norm(query.value.trim()).split(/\s+/);
- const matches=inYear.filter(a=>f.every(k=>!params.has(k)||(k==='month'?dates(a).includes(months.indexOf(params.get(k))):params.get(k)===field(a,k)))&&q.every(part=>norm([...Object.values(a),field(a,'month')].join(' ')).includes(part)));
+ const matches=inYear.filter(a=>{
+  for(const k of f){
+   if(!params.has(k))continue;
+   const selected=params.get(k);
+   if(k==='month'?!dates(a).includes(months.indexOf(selected)):!labelsFor(a,k).includes(selected))return false;
+  }
+  if(!q[0])return true;
+  const parts=(a.components||[]).flatMap(part=>Object.values(part));
+  const text=norm([...Object.values(a),...parts,field(a,'month')].join(' '));
+  return q.every(part=>text.includes(part));
+ });
  const sort=Object.hasOwn(columns,params.get('sort'))?params.get('sort'):'month',dir=params.get('dir')==='asc'?1:-1;
  const value=a=>sort==='month'?(monthNumber(a)):String(a[sort]||'');
  matches.sort((a,b)=>{

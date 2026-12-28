@@ -1,5 +1,257 @@
 [
   {
+    "roaster": "AROMA.ESP",
+    "country": "China",
+    "city": "Chengdu",
+    "coffee": "Omni Blend 01 · Cusco Villa Vista + Tolima San Pedro",
+    "origin": "Peru + Colombia",
+    "variety": "Gesha",
+    "process": "Blend",
+    "components": [
+      {
+        "origin": "Peru",
+        "name": "Cusco Villa Vista",
+        "method": "Double Dry Fermentation Washed",
+        "variety": ""
+      },
+      {
+        "origin": "Colombia",
+        "name": "Tolima San Pedro",
+        "method": "Washed Gesha",
+        "variety": "Gesha"
+      }
+    ],
+    "year": 2026,
+    "month": null,
+    "recordMonth": 4,
+    "source": "Roaster samples",
+    "series": "Omni Blend"
+  },
+  {
+    "roaster": "AROMA.ESP",
+    "country": "China",
+    "city": "Chengdu",
+    "coffee": "Omni Blend 02 · Buku Sayisa + Ogo Waterfall",
+    "origin": "Ethiopia",
+    "variety": "",
+    "process": "Blend",
+    "components": [
+      {
+        "origin": "Ethiopia",
+        "name": "YKM Hambella Buku Sayisa",
+        "method": "White Honey",
+        "variety": ""
+      },
+      {
+        "origin": "Ethiopia",
+        "name": "YKM Uraga Ogo Waterfall",
+        "method": "72h Anaerobic",
+        "variety": ""
+      }
+    ],
+    "year": 2026,
+    "month": null,
+    "recordMonth": 4,
+    "source": "Roaster samples",
+    "series": "Omni Blend"
+  },
+  {
+    "roaster": "AROMA.ESP",
+    "country": "China",
+    "city": "Chengdu",
+    "coffee": "Omni Blend 03 · Alaka Bedessa + Buku Sayisa",
+    "origin": "Ethiopia",
+    "variety": "",
+    "process": "Blend",
+    "components": [
+      {
+        "origin": "Ethiopia",
+        "name": "YKM Hambella Alaka Bedessa",
+        "method": "84h Double Anaerobic",
+        "variety": ""
+      },
+      {
+        "origin": "Ethiopia",
+        "name": "YKM Hambella Buku Sayisa",
+        "method": "White Honey",
+        "variety": ""
+      }
+    ],
+    "year": 2026,
+    "month": null,
+    "recordMonth": 4,
+    "source": "Roaster samples",
+    "series": "Omni Blend"
+  },
+  {
+    "roaster": "AROMA.ESP",
+    "country": "China",
+    "city": "Chengdu",
+    "coffee": "Omni Blend 04 · Ogo Waterfall + Alaka",
+    "origin": "Ethiopia",
+    "variety": "",
+    "process": "Blend",
+    "components": [
+      {
+        "origin": "Ethiopia",
+        "name": "YKM Uraga Ogo Waterfall",
+        "method": "72h Anaerobic",
+        "variety": ""
+      },
+      {
+        "origin": "Ethiopia",
+        "name": "YKM Hambella Alaka",
+        "method": "72h Anaerobic",
+        "variety": ""
+      }
+    ],
+    "year": 2026,
+    "month": null,
+    "recordMonth": 4,
+    "source": "Roaster samples",
+    "series": "Omni Blend"
+  },
+  {
+    "roaster": "AROMA.ESP",
+    "country": "China",
+    "city": "Chengdu",
+    "coffee": "Omni Blend 05 · Cusco La Margarita + Los Pinos",
+    "origin": "Peru + Honduras",
+    "variety": "Gesha",
+    "process": "Blend",
+    "components": [
+      {
+        "origin": "Peru",
+        "name": "Cusco La Margarita",
+        "method": "36h Anaerobic Washed Gesha",
+        "variety": "Gesha"
+      },
+      {
+        "origin": "Honduras",
+        "name": "Los Pinos",
+        "method": "Washed Gesha",
+        "variety": "Gesha"
+      }
+    ],
+    "year": 2026,
+    "month": null,
+    "recordMonth": 4,
+    "source": "Roaster samples",
+    "series": "Omni Blend"
+  },
+  {
+    "roaster": "AROMA.ESP",
+    "country": "China",
+    "city": "Chengdu",
+    "coffee": "Omni Blend 06 · Ebo Coffee Bona Station + Bench Maji",
+    "origin": "Ethiopia",
+    "variety": "74158 + Gesha",
+    "process": "Blend",
+    "components": [
+      {
+        "origin": "Ethiopia",
+        "name": "Ebo Coffee Bona Station",
+        "method": "Washed 74158",
+        "variety": "74158"
+      },
+      {
+        "origin": "Ethiopia",
+        "name": "Bench Maji",
+        "method": "Natural Gesha G1 Microlot",
+        "variety": "Gesha"
+      }
+    ],
+    "year": 2026,
+    "month": null,
+    "recordMonth": 4,
+    "source": "Roaster samples",
+    "series": "Omni Blend"
+  },
+  {
+    "roaster": "AROMA.ESP",
+    "country": "China",
+    "city": "Chengdu",
+    "coffee": "Omni Blend 07 · Kamavindi Gatura Lot + Kirinyaga Rungeto Karimikui",
+    "origin": "Kenya",
+    "variety": "SL28, SL34, PB",
+    "process": "Blend",
+    "components": [
+      {
+        "origin": "Kenya",
+        "name": "Kamavindi Gatura Lot",
+        "method": "Slow Dry Natural SL28/34",
+        "variety": "SL28, SL34"
+      },
+      {
+        "origin": "Kenya",
+        "name": "Kirinyaga Rungeto Karimikui",
+        "method": "Washed SL28/34/PB",
+        "variety": "SL28, SL34, PB"
+      }
+    ],
+    "year": 2026,
+    "month": null,
+    "recordMonth": 4,
+    "source": "Roaster samples",
+    "series": "Omni Blend"
+  },
+  {
+    "roaster": "AROMA.ESP",
+    "country": "China",
+    "city": "Chengdu",
+    "coffee": "Omni Blend 08 · Bench Maji + Chelbesa",
+    "origin": "Ethiopia",
+    "variety": "Gesha + Dega, Wolisho, Kurume",
+    "process": "Blend",
+    "components": [
+      {
+        "origin": "Ethiopia",
+        "name": "Bench Maji",
+        "method": "Natural Gesha G1 Microlot",
+        "variety": "Gesha"
+      },
+      {
+        "origin": "Ethiopia",
+        "name": "Chelbesa",
+        "method": "Dry Fermentation Washed",
+        "variety": "Dega, Wolisho, Kurume"
+      }
+    ],
+    "year": 2026,
+    "month": null,
+    "recordMonth": 4,
+    "source": "Roaster samples",
+    "series": "Omni Blend"
+  },
+  {
+    "roaster": "AROMA.ESP",
+    "country": "China",
+    "city": "Chengdu",
+    "coffee": "Omni Blend 09 · Alaka Bedessa + Alaka",
+    "origin": "Ethiopia",
+    "variety": "",
+    "process": "Blend",
+    "components": [
+      {
+        "origin": "Ethiopia",
+        "name": "YKM Hambella Alaka Bedessa",
+        "method": "84h Double Anaerobic",
+        "variety": ""
+      },
+      {
+        "origin": "Ethiopia",
+        "name": "YKM Hambella Alaka",
+        "method": "72h Anaerobic",
+        "variety": ""
+      }
+    ],
+    "year": 2026,
+    "month": null,
+    "recordMonth": 4,
+    "source": "Roaster samples",
+    "series": "Omni Blend"
+  },
+  {
     "roaster": "Mirror Coffee Roasters",
     "city": "Bellingham",
     "country": "United States",
