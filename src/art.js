@@ -65,7 +65,7 @@ function landscape(){
   ctx.scale(scale,scale);
   const x=w*.704,y=h*.414,r=Math.min(h*.252,w*.116);
   const glow=ctx.createRadialGradient(x,y,0,x,y,w*.52);
-  ['#ea7b3a99','#c94f204d','#74311d22','#17151200'].forEach((c,i)=>glow.addColorStop(i/3,c));
+  ['#ffb361aa','#ffc48275','#f7cf9d44','#f6f1e600'].forEach((c,i)=>glow.addColorStop(i/3,c));
   ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
   for(let i=0;i<170;i++){
     const xx=rand()*w,yy=rand()*h*.72;
@@ -93,7 +93,7 @@ function landscape(){
     [[0,.89],[.29,.85],[.44,.75],[.52,.8],[.6,.85],[.68,.78],[.77,.72],[.84,.63],[.91,.6],[1,.45]],
     [[0,1],[.38,.92],[.5,.83],[.6,.81],[.7,.93],[.83,.8],[.9,.75],[1,.65]]
   ];
-  const inks=['#ce7443','#ab5232','#74392b','#492921','#301e19','#1b1815'];
+  const inks=['#efb27a','#df905b','#c36d44','#9b5033','#663825','#38251c'];
   layers.forEach((line,i)=>{
     peaks(ctx,w,h,line,180+i*127,30+i*3,colorRamp(ctx,0,h*(.3+i*.068),0,h*(.77+i*.06),[inks[i],inks[i],inks[Math.max(i-1,0)]]),['#ffd29875','#ffb977ad','#ff925ea1','#f7885099','#ed724585','#d960394f'][i]);
     if(i>=3){
