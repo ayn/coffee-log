@@ -15,6 +15,10 @@ button:disabled{cursor:default;opacity:.48}
 .bar,.brand,.clock,.control,.textbtn,.tools,.right,.switch,.switch button,#stats,#stats span,.choice,.search,#filters,#facets,footer,.badge,.detailtop,.origin,.empty{display:flex;align-items:center}
 .icon{flex:none;width:17px;height:17px}
 header{position:relative;z-index:2;border-bottom:1px solid #2b241c1a}
+.actions{display:flex;align-items:center;gap:clamp(12px,2vw,26px);font-size:14px}
+#about{min-height:42px}
+#inside p a{color:var(--warm);text-decoration:underline;text-underline-offset:3px}
+#inside p:last-child{margin-bottom:0}
 .bar{height:73px;gap:26px}
 .brand{gap:10px;font-weight:650;letter-spacing:-.65px;font-size:19px}
 .brand svg{color:var(--warm)}
@@ -165,8 +169,8 @@ dialog select,dialog input{background:var(--base);border:1px solid var(--line);p
 @media(max-width:760px){
  :root{--pad:5vw}
  .clock,#columns,kbd{display:none}
- #share{margin-left:auto}
- .bar{height:60px}.brand{font-size:17px;gap:6px}.brand svg{width:30px}
+ .actions{margin-left:auto}
+ .bar{height:60px;gap:8px}.brand{font-size:17px;gap:6px}.brand svg{width:30px}
  .control{font-size:13px;height:34px;padding:0 12px}
  #scene{height:292px}
  #sky{width:114%;height:77%;right:-7%;bottom:-4%}
