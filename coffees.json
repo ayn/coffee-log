@@ -1723,11 +1723,16 @@
     "recordMonth": 12,
     "month": null,
     "origin": "Ethiopia",
-    "variety": "",
-    "process": "",
-    "detail": "",
+    "variety": "74158",
+    "process": "Washed",
+    "detail": "Washed · 96 hours of fermentation with fresh water every 24 hours, then 15 days on shaded raised beds",
     "country": "Czechia",
-    "source": "Order"
+    "source": "Order",
+    "city": "Prague",
+    "region": "Ayla Bombe, Sidama",
+    "producer": "Faysel Abdosh",
+    "aliases": "JARC 74158 Daye Testi",
+    "altitude": "2,000–2,350 m"
   },
   {
     "roaster": "Mazelab",
@@ -1736,11 +1741,16 @@
     "recordMonth": 12,
     "month": null,
     "origin": "Ethiopia",
-    "variety": "",
-    "process": "",
-    "detail": "",
+    "variety": "Landrace",
+    "process": "Washed",
+    "detail": "Washed · Tank fermented, then dried on raised beds for about two weeks",
     "country": "Czechia",
-    "source": "Order"
+    "source": "Order",
+    "city": "Prague",
+    "region": "Gedeb, Gedeo",
+    "producer": "Banko Gotiti smallholders",
+    "aliases": "Ethiopian heirloom Banko Gotiti",
+    "altitude": "1,950–2,150 m"
   },
   {
     "roaster": "Puman Coffee",
