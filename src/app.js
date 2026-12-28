@@ -80,7 +80,6 @@ function modal(body){
  el('.close').onclick=()=>dialog.close();dialog.showModal();
 }
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
-el('#about').onclick=()=>modal(el('#aboutLog').innerHTML);
 el('#share').innerHTML=icon('share')+'<span>Share view</span>';
 el('#share').setAttribute('aria-label','Share view');
 el('#share').onclick=async()=>{
