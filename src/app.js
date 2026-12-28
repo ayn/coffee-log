@@ -110,10 +110,11 @@ function choose(k,label,values){
  box.innerHTML='<span>'+esc(chosen||label)+'</span>'+icon('chevron');
  box.append(select);box.classList.toggle('chosen',!!chosen&&k!=='year');return box;
 }
-function clearFilters(){
+function resetFilters(){
  for(const k of [...Object.keys(facets),'q'])update(k,'');
- query.value='';render();
+ query.value='';
 }
+function clearFilters(){resetFilters();render()}
 el('#filterToggle').onclick=()=>{const on=el('#facets').classList.toggle('expanded');el('#filterToggle').setAttribute('aria-expanded',on)};
 query.oninput=()=>{update('q',query.value);render()};
 document.addEventListener('keydown',e=>{
@@ -171,21 +172,97 @@ function openCoffee(a){
  }
  el('#more').onclick=()=>{dialog.close();clearFilters();update('roaster',a.roaster);render()};
 }
-function showIndex(key,counts){
- modal('<h2>'+(key==='origin'?'Origins':'Roasters')+'</h2><p>'+year()+' · Select a name to filter the log.</p><div class="browse"></div>');
+const headings={origin:'Origins',roaster:'Roasters',variety:'Varieties',country:'Roasters by country'};
+function breakdown(records,key){
+ const groups=new Map();
+ for(const c of records){
+  const name=c[key];
+  if(!name)continue;
+  if(!groups.has(name))groups.set(name,{count:0,country:c.country});
+  const group=groups.get(name);
+  if(key==='country'){
+   group.roasters??=new Set();
+   group.roasters.add(c.roaster);
+   group.count=group.roasters.size;
+  }else group.count++;
+ }
+ return [...groups].sort(([a,x],[b,y])=>y.count-x.count||byName.compare(a,b));
+}
+function selectGroup(key,name){
+ if(dialog.open)dialog.close();
+ el('#review').open=false;
+ resetFilters();
+ update(key,name);
+ render();
+ el('#active button').focus();
+}
+function showIndex(key,rows){
+ const hint=key==='country'?'Counts are distinct roasters. Select a country to see its coffees.':'Select a name to filter the log.';
+ modal('<h2>'+headings[key]+'</h2><p>'+year()+' · '+hint+'</p><div class="browse"></div>');
  const list=el('.browse');
- for(const [name,{count,country}] of [...counts].sort(([a],[b])=>byName.compare(a,b))){
+ for(const [name,{count,country,roasters}] of rows){
   const button=document.createElement('button');
-  const flag=flags[country]||'';
-  const location=key==='roaster'?'<small>'+esc(country||'Unconfirmed')+'</small>':'';
-  button.innerHTML='<span aria-hidden="true">'+flag+'</span><span>'+esc(name)+location+'</span><b>'+count+'</b>';
-  button.onclick=()=>{
-   dialog.close();
-   update(key,name);
-   render();
-   el('#active button').focus();
-  };
+  const flag=flags[key==='origin'||key==='country'?name:country]||'';
+  const note=roasters?[...roasters].sort(byName.compare).join(', '):key==='roaster'?country||'Unconfirmed':'';
+  button.innerHTML=(flag?'<span aria-hidden="true">'+flag+'</span>':'')+'<span>'+esc(name)+(note?'<small>'+esc(note)+'</small>':'')+'</span><b>'+count+'</b>';
+  button.onclick=()=>selectGroup(key,name);
   list.append(button);
+ }
+}
+let reviewKey;
+function renderReview(records,groups){
+ const keyForView=year()+'-'+usingBrews();
+ if(reviewKey===keyForView)return;
+ reviewKey=keyForView;
+ const review=el('#review');
+ review.hidden=!records.length;
+ if(review.hidden)return;
+ el('#reviewTitle').textContent=year()+' in review';
+ const [name]=groups.variety[0]||[];
+ const family=name&&norm(name)==='geisha';
+ const lots=name?records.filter(c=>family?norm(c.variety).split(/\W+/).includes('geisha'):c.variety===name):[];
+ const origins=unique(lots.map(c=>c.origin).filter(Boolean)).length;
+ const roasters=unique(lots.map(c=>c.roaster)).length;
+ const tally=(n,unit)=>n+' '+unit+(n===1?'':'s');
+ const label=family?'Geisha (including selections)':name;
+ el('#highlight').textContent=name?label+' · '+tally(lots.length,'coffee')+' from '+tally(origins,'origin')+' and '+tally(roasters,'roaster'):'';
+ const facts=el('#facts');
+ facts.replaceChildren();
+ for(const [key,other,unit] of [['origin','roaster','roaster'],['roaster','origin','origin']]){
+  const leader=groups[key][0];
+  if(!leader)continue;
+  const [top,{count}]=leader;
+  const breadth=unique(records.filter(c=>c[key]===top).map(c=>c[other]).filter(Boolean)).length;
+  if(breadth<2)continue;
+  const line=document.createElement('p');
+  line.textContent=key==='origin'?top+' led with '+count+' coffees from '+tally(breadth,unit)+'.':top+' covered '+tally(breadth,unit)+' across '+tally(count,'coffee')+'.';
+  facts.append(line);
+ }
+ const rankings=el('#rankings');
+ rankings.replaceChildren();
+ for(const [key,title] of Object.entries(headings)){
+  const rows=groups[key];
+  if(!rows.length)continue;
+  const section=document.createElement('section');
+  const heading=document.createElement('h3');
+  heading.textContent=title;
+  section.append(heading);
+  for(const [label,{count}] of rows.slice(0,5)){
+   const button=document.createElement('button');
+   button.innerHTML='<span>'+esc(label)+'</span><b>'+count+'</b>';
+   button.style.setProperty('--share',100*count/rows[0][1].count+'%');
+   button.onclick=()=>selectGroup(key,label);
+   section.append(button);
+  }
+  if(rows.length>5){
+   const more=document.createElement('button');
+   more.className='see-all';
+   more.textContent='All '+rows.length+' '+(key==='country'?'countries':title.toLowerCase());
+   more.setAttribute('aria-haspopup','dialog');
+   more.onclick=()=>showIndex(key,rows);
+   section.append(more);
+  }
+  rankings.append(section);
  }
 }
 function render(){
@@ -195,22 +272,16 @@ function render(){
  yearBox.replaceChildren(choose('year','Year',missingYear?[year(),...years]:years));
  const stats=el('#stats');
  stats.replaceChildren();
+ const groups=Object.fromEntries(Object.keys(headings).map(key=>[key,breakdown(inYear,key)]));
+ renderReview(inYear,groups);
  for(const [ic,key] of [['bean','coffee'],['globe','origin'],['flame','roaster']]){
-  const counts=new Map();
-  if(key!=='coffee'){
-   for(const c of inYear){
-    if(!c[key])continue;
-    const group=counts.get(c[key])||{count:0,country:key==='origin'?c.origin:c.country};
-    group.count++;
-    counts.set(c[key],group);
-   }
-  }
-  const n=key==='coffee'?inYear.length:counts.size;
+  const counts=groups[key]||[];
+  const n=key==='coffee'?inYear.length:counts.length;
   const label=key+(n===1?'':'s');
   const stat=document.createElement('span');
-  const control=counts.size?document.createElement('button'):stat;
+  const control=counts.length?document.createElement('button'):stat;
   control.innerHTML=icon(ic)+'<b>'+n+'</b> '+label;
-  if(counts.size){
+  if(counts.length){
    control.setAttribute('aria-haspopup','dialog');
    control.onclick=()=>showIndex(key,counts);
    stat.append(control);
