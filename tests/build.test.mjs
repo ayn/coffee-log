@@ -44,3 +44,11 @@ test('both HYUNAH calendars are complete and brewed once per slot',()=>{
  }
  assert.equal(slots.size,0);
 });
+
+test('the 2026 Aviary season has one record per regular release',()=>{
+ const season=source.filter(c=>c.release?.startsWith('Aviary 2026 season #'));
+ assert.deepEqual(season.map(c=>Number(c.release.split('#')[1])).sort((a,b)=>a-b),
+  Array.from({length:12},(_,i)=>22+i));
+ assert.equal(season.filter(c=>c.calendar).length,1);
+ assert.equal(season.filter(c=>c.status==='On the way').length,3);
+});

@@ -46,3 +46,5 @@ Publish only `site/`. For automatic deployment, pick one option:
 Add the hostname through Pages → Custom domains after inspecting the preview. A DNS record alone does not bind the hostname to Pages.
 
 Code and landscape artwork are MIT licensed. DM Sans, Instrument Serif and IBM Plex Mono are bundled as Latin WOFF2 subsets via Fontsource. Their SIL Open Font Licenses are in public/fonts.
+
+For the 2026 Aviary season, the month follows the [roaster’s regular release calendar](https://aviary.coffee/collections/2026-season-coffees). A season release can also appear in a tasting set. Keep one entry per lot and retain both references. Arrival and brewing are recorded separately.

@@ -137,10 +137,13 @@ function tile(a){
  }
  return '<svg aria-hidden="true" class="tile" viewBox="0 0 68 56">'+art+'</svg>';
 }
-const flags={Ecuador:'🇪🇨',Yemen:'🇾🇪',Thailand:'🇹🇭',Rwanda:'🇷🇼',Burundi:'🇧🇮',Brazil:'🇧🇷',Vietnam:'🇻🇳','El Salvador':'🇸🇻',Mexico:'🇲🇽',Indonesia:'🇮🇩',India:'🇮🇳',Panama:'🇵🇦',Ethiopia:'🇪🇹',Colombia:'🇨🇴',China:'🇨🇳',Peru:'🇵🇪','Costa Rica':'🇨🇷',Kenya:'🇰🇪',Ecuador:'🇪🇨',Burundi:'🇧🇮',Guatemala:'🇬🇹'};
+const flags={
+ 'United States':'🇺🇸', France:'🇫🇷', Czechia:'🇨🇿', Taiwan:'🇹🇼', Belgium:'🇧🇪', Spain:'🇪🇸',
+ 'South Korea':'🇰🇷', Singapore:'🇸🇬', 'United Kingdom':'🇬🇧', Canada:'🇨🇦', Mexico:'🇲🇽',
+ Ecuador:'🇪🇨',Yemen:'🇾🇪',Thailand:'🇹🇭',Rwanda:'🇷🇼',Burundi:'🇧🇮',Brazil:'🇧🇷',Vietnam:'🇻🇳','El Salvador':'🇸🇻',Mexico:'🇲🇽',Indonesia:'🇮🇩',India:'🇮🇳',Panama:'🇵🇦',Ethiopia:'🇪🇹',Colombia:'🇨🇴',China:'🇨🇳',Peru:'🇵🇪','Costa Rica':'🇨🇷',Kenya:'🇰🇪',Ecuador:'🇪🇨',Burundi:'🇧🇮',Guatemala:'🇬🇹'};
 function row(a){
  const m=params.get('month')||field(a,'month');
- return tile(a)+'<span class="lot"><strong>'+esc(a.coffee)+'</strong><small>'+esc(a.region||a.series||a.detail||a.origin)+'</small></span>'+
+ return tile(a)+'<span class="lot"><strong>'+esc(a.coffee)+'</strong><small>'+esc(a.status||a.region||a.series||a.detail||a.origin)+'</small></span>'+
  '<span class="roast">'+esc(a.roaster)+'<small>'+esc(a.country||'')+'</small></span>'+
  '<span class="origin"><span aria-hidden="true">'+(flags[a.origin]||'')+'</span>'+esc(a.origin||'Unknown')+'</span>'+
  '<span class="variety">'+esc(a.variety||'—')+'</span>'+badge(a)+'<span class="month">'+(m==='Unknown'?'—':m.slice(0,3))+'</span>'+icon('arrow');
@@ -153,8 +156,9 @@ function openCoffee(a){
   Variety:a.variety,Process:a.detail||a.process,Producer:a.producer,Harvest:a.harvest,
   Elevation:a.altitude,Quantity:a.quantity,
   Released:a.releaseDate,
-  Recorded:months[a.recordMonth]+' '+a.year,
-  'Brew months':brewDates(a).map(m=>months[m]).join(', ')||'Month unknown',
+  'Season release':a.release,Status:a.status,
+  [a.release&&!a.calendar?'Roast window':'Recorded']:months[a.recordMonth]+' '+a.year,
+  'Brew months':brewDates(a).map(m=>months[m]).join(', ')||(a.status?'':'Month unknown'),
   Source:a.source,Series:a.series!==a.roaster?a.series:''
  };
  modal('<div class="detailtop">'+tile(a)+esc(a.series||a.roaster)+'</div><h2>'+esc(a.coffee)+'</h2><p>'+esc(a.roaster)+'</p><dl>'+Object.entries(fields).filter(([,v])=>v).map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl><button class="control" id="more">More from '+esc(a.roaster)+'</button>');
@@ -172,7 +176,8 @@ function showIndex(key,counts){
  for(const [name,{count,country}] of [...counts].sort(([a],[b])=>a.localeCompare(b,'en',{sensitivity:'base'}))){
   const button=document.createElement('button');
   const flag=flags[country]||'';
-  button.innerHTML='<span aria-hidden="true">'+flag+'</span>'+esc(name)+'<b>'+count+'</b>';
+  const location=key==='roaster'?'<small>'+esc(country||'Unconfirmed')+'</small>':'';
+  button.innerHTML='<span aria-hidden="true">'+flag+'</span><span>'+esc(name)+location+'</span><b>'+count+'</b>';
   button.onclick=()=>{
    dialog.close();
    update(key,name);
