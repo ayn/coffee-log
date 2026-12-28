@@ -1,5 +1,22 @@
 [
   {
+    "roaster": "KEEP Coffee Roastery",
+    "city": "Kaohsiung",
+    "country": "Taiwan",
+    "coffee": "El Injerto Los Nogales · EI-10",
+    "series": "El Injerto Private Auction",
+    "origin": "Guatemala",
+    "variety": "Gesha",
+    "process": "Washed",
+    "lotCode": "EI-10",
+    "year": 2026,
+    "month": null,
+    "recordMonth": 10,
+    "roastDate": "October 21, 2026",
+    "notes": "Complex floral, ripe peach, tangerine, wild honey, syrup",
+    "source": "Personal"
+  },
+  {
     "roaster": "Moonwake Coffee Roasters",
     "country": "United States",
     "city": "San Jose",
