@@ -30,6 +30,7 @@ const months=['Unknown','January','February','March','April','May','June','July'
 const coffees=JSON.parse(el('#dataset').textContent);
 const pageURL=new URL(location.href), params=pageURL.searchParams;
 const query=el('input[type=search]'), dialog=el('dialog'),results=el('#results');
+const byName=new Intl.Collator('en',{sensitivity:'base',numeric:true});
 const unique=xs=>[...new Set(xs)];
 const facets={origin:'Origin',variety:'Variety',process:'Process',roaster:'Roaster',country:'Roaster country',month:'Month'};
 const columns={coffee:'Coffee',roaster:'Roaster',origin:'Origin',variety:'Variety',process:'Process',month:'Month'};
@@ -173,7 +174,7 @@ function openCoffee(a){
 function showIndex(key,counts){
  modal('<h2>'+(key==='origin'?'Origins':'Roasters')+'</h2><p>'+year()+' · Select a name to filter the log.</p><div class="browse"></div>');
  const list=el('.browse');
- for(const [name,{count,country}] of [...counts].sort(([a],[b])=>a.localeCompare(b,'en',{sensitivity:'base'}))){
+ for(const [name,{count,country}] of [...counts].sort(([a],[b])=>byName.compare(a,b))){
   const button=document.createElement('button');
   const flag=flags[country]||'';
   const location=key==='roaster'?'<small>'+esc(country||'Unconfirmed')+'</small>':'';
@@ -228,7 +229,7 @@ function render(){
  const f=Object.keys(facets);
  for(const k of f){
   let values=k==='month'?unique(inYear.flatMap(dates).map(i=>months[i])):unique(inYear.map(a=>field(a,k)));
-  if(k==='month')values=months.filter(m=>values.includes(m));else values.sort();
+  if(k==='month')values=months.filter(m=>values.includes(m));else values.sort(byName.compare);
   el('#facets').append(choose(k,k==='month'&&brewMode?'Brew month':facets[k],values));
   if(!params.get(k))continue;
   const b=document.createElement('button');b.innerHTML=esc(facets[k])+': '+esc(params.get(k))+icon('close');
@@ -244,7 +245,7 @@ function render(){
  matches.sort((a,b)=>{
   const x=value(a),y=value(b);
   if(!x||!y)return Number(!x)-Number(!y);
-  return dir*(sort==='month'?x-y:x.localeCompare(y,'en',{numeric:true}));
+  return dir*(sort==='month'?x-y:byName.compare(x,y));
  });
  el('#columns').replaceChildren();
  el('#columns').hidden=cards;
