@@ -1,6 +1,11 @@
 # Coffee Log
 
-A single-page personal coffee archive. Search lots, filter by origin, variety, process, roaster, roasting country and month, or share the current view with a link. Switch between list and gallery. Each landscape is drawn in the browser with seeded curves, using the coffee as the seed. The motion control follows reduced-motion preferences.
+A year-by-year log of coffees I’ve picked up, mostly through Lightmist. Search lots, filter by origin, variety, process, roaster, roasting country and month, or share the current view with a link. Switch between list and gallery. Each landscape is drawn in the browser with seeded curves, using the coffee as the seed. The motion control follows reduced-motion preferences.
+
+The root shows the latest year. Share view pins a year, e.g. `/2026?origin=Panama`.
+Older `?year=2026` links still work. A year in the path takes priority.
+The web build uses Cloudflare Pages' default SPA fallback and root-relative font URLs.
+Other hosts should serve index.html for four-digit year paths, with or without a trailing slash.
 
 ## Run locally
 

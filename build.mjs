@@ -10,7 +10,7 @@ for(const c of data){
 }
 const template = read('src/index.html');
 function render(standalone) {
-  const css=read('src/style.css').replace(/url\((fonts\/[^)]+)\)/g,(m,path)=>standalone?'url(data:font/woff2;base64,'+readFileSync('public/'+path).toString('base64')+')':m);
+  const css=read('src/style.css').replace(/url\((fonts\/[^)]+)\)/g,(m,path)=>standalone?'url(data:font/woff2;base64,'+readFileSync('public/'+path).toString('base64')+')':'url(/'+path+')');
   const licenses=standalone?readdirSync("public/fonts").filter(n=>n.endsWith(".txt")).map(n=>read("public/fonts/"+n)).join("\n"):"";
   return template.replace("</html>",()=>"</html>"+(standalone?"\n<!--"+licenses.replaceAll("--","—")+"-->":"")).replace('/* STYLE */',()=>css).replace('/* DATA */',()=>JSON.stringify(data).replaceAll('<','\\u003c')).replace('/* APP */',()=>read('src/art.js')+'\n'+read('src/app.js'));
 }

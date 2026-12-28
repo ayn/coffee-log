@@ -13,7 +13,7 @@ const types={'.html':'text/html; charset=utf-8','.woff2':'font/woff2','.txt':'te
 const port=Number(process.env.PORT||4321);
 createServer((req,res)=>{
  const path=req.url.split('?')[0];
- const file=path==='/'?'/index.html':path;
+ const file=/^\/(?:\d{4}\/?)?$/.test(path)?'/index.html':path;
  res.setHeader('Cache-Control','no-store');
  if(file==='/index.html'||/^\/fonts\/[a-z0-9.-]+\.(woff2|txt)$/.test(file)){
   try{

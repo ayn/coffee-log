@@ -38,10 +38,22 @@ const usingBrews=()=>params.get('dates')==='brew';
 const dates=a=>usingBrews()?brewDates(a):[a.recordMonth];
 const monthNumber=a=>Math.max(0,...dates(a));
 const field=(a,k)=>k==='month'?months[monthNumber(a)]:a[k]||'Unknown';
-const year=()=>Number(params.get('year'))||Math.max(...coffees.map(a=>a.year));
+const years=unique(coffees.map(a=>a.year)).sort((a,b)=>b-a);
+const hosted=pageURL.protocol!=='file:';
+const pathYear=hosted && pageURL.pathname.match(/^\/(\d{4})\/?$/)?.[1];
+const legacyYear=years.find(y=>String(y)===params.get('year'));
+let selectedYear=pathYear ? Number(pathYear) : legacyYear ?? years[0];
+const year=()=>selectedYear;
+function pinYear(url){
+ url.pathname='/'+year();
+ url.searchParams.delete('year');
+}
 const setForYear=()=> coffees.filter(a=>a.year===year()&&(!usingBrews()||brewDates(a).length));
 function update(key,value){
- if(value)params.set(key,value);else params.delete(key);
+ if(key==='year'){
+  selectedYear=Number(value);
+  if(hosted)pinYear(pageURL);
+ }else if(value)params.set(key,value);else params.delete(key);
  if(location.protocol!=='file:')history.replaceState(null,'',pageURL);
 }
 function updateClock(){
@@ -72,8 +84,10 @@ el('#share').innerHTML=icon('share')+'<span>Share view</span>';
 el('#share').setAttribute('aria-label','Share view');
 el('#share').onclick=async()=>{
  if(location.protocol==='file:'){toast('Open the hosted page to share a link.');return}
- try{await navigator.clipboard.writeText(pageURL.href);toast('View link copied')}
- catch{modal('<h2>Share view</h2><input readonly aria-label="View link" value="'+esc(pageURL.href)+'">');el('dialog input').select()}
+ const shareURL=new URL(pageURL);
+ pinYear(shareURL);
+ try{await navigator.clipboard.writeText(shareURL.href);toast('View link copied')}
+ catch{modal('<h2>Share view</h2><input readonly aria-label="View link" value="'+esc(shareURL.href)+'">');el('dialog input').select()}
 };
 function controls(sel,items,action){
  const wrap=el(sel);wrap.replaceChildren();
@@ -148,7 +162,8 @@ function openCoffee(a){
 function render(){
  const inYear=setForYear(),cards=params.get('view')==='grid';
  const yearBox=el('.yearbox');
- yearBox.replaceChildren(choose('year','Year',unique(coffees.map(a=>a.year)).sort().reverse()));
+ const missingYear=!years.includes(year());
+ yearBox.replaceChildren(choose('year','Year',missingYear?[year(),...years]:years));
  const stats=[['bean',inYear.length,'coffee'],['globe',unique(inYear.map(x=>x.origin).filter(Boolean)).length,'origin'],['flame',unique(inYear.map(x=>x.roaster)).length,'roaster']];
  el('#stats').innerHTML=stats.map(([ic,n,t])=>'<span>'+icon(ic)+'<b>'+n+'</b> '+t+(n===1?'':'s')+'</span>').join('');
  const brewMode=usingBrews();
@@ -201,12 +216,21 @@ function render(){
  });
  if(!matches.length){
   const empty=document.createElement('div');empty.className='empty';
-  empty.innerHTML='<h2>No coffees match</h2><button class="control">Clear filters</button>';
-  empty.querySelector('button').onclick=clearFilters;
+  if(missingYear){
+   empty.innerHTML='<h2>No coffees logged for '+year()+'</h2><button class="control">View '+years[0]+'</button>';
+   empty.querySelector('button').onclick=()=>{update('year',years[0]);render()};
+  }else{
+   empty.innerHTML='<h2>No coffees match</h2><button class="control">Clear filters</button>';
+   empty.querySelector('button').onclick=clearFilters;
+  }
   results.append(empty);
  }
  el('#count').textContent=matches.length+' of '+inYear.length+' coffees';
 }
-if(!coffees.some(a=>String(a.year)===params.get('year')))params.delete('year');
+if(hosted && (pathYear || params.has('year'))){
+ if(pathYear || legacyYear)pinYear(pageURL);
+ else params.delete('year');
+ history.replaceState(null,'',pageURL);
+}
 query.value=params.get('q')||'';
 render();
