@@ -1,0 +1,7 @@
+dist/
+preview.html
+node_modules/
+.wrangler/
+*.private.*
+.DS_Store
+site/

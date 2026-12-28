@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#141412">
+<title>Andrew’s Coffee Log</title>
+<meta name="description" content="Andrew’s coffee collection in Taipei. Browse the lots by origin, roaster, variety and process.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23ffa068'/%3E%3Cpath d='M7 17h21a10 10 0 0 1-21 0M27 18q11-2 2 5h-3M16 14c3-4-4-4 1-9M22 14c3-4-4-4 1-9' stroke='%23151412' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<style>/* STYLE */</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="https://ayn.taipei"><svg width="36" height="34" viewBox="0 0 40 38" aria-hidden="true"><path d="M4 17H30C30 34 4 34 4 17M30 18C39 15 38 25 28 25M5 33H30M12 12C16 8 9 8 13 4M20 12C24 8 17 8 21 4" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round"/></svg>ayn.taipei</a>
+<div class="clock"><i></i>Taipei, TW <time></time></div>
+<button id="share" class="control"></button>
+</div></header>
+<main>
+<section id="scene">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap intro">
+<div class="yearbox"><button id="year" class="textbtn" aria-haspopup="listbox"></button></div>
+<h1>Andrew’s <em>Coffee Log</em></h1>
+<div id="stats"></div>
+</div>
+<button id="motion" aria-label="Pause landscape" title="Pause landscape"></button>
+</section>
+<div class="wrap contents">
+<div class="tools">
+<div class="switch" id="mode"></div>
+<div class="right">
+<div class="switch" id="layout"></div></div>
+</div>
+<div id="filters"><label class="search"><input id="query" type="search" placeholder="Search coffees…" aria-label="Search coffees" autocomplete="off"><kbd>/</kbd></label><button id="filterToggle" class="control">Filters</button><div id="facets"></div></div>
+<div id="active"></div>
+<div id="context" role="status"></div>
+<div id="columns"></div>
+<section id="results" aria-label="Coffees"></section>
+<footer><span id="count"></span><span>Months follow orders, roasts or personal notes.</span><a href="https://github.com/ayn/coffee-log">View source ↗</a></footer>
+</div>
+</main>
+<dialog id="modal"><div id="inside"></div></dialog>
+<div id="toast" role="status"></div>
+<script id="dataset" type="application/json">/* DATA */</script>
+<script>/* APP */</script>
+</body></html>
