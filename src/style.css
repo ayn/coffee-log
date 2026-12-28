@@ -78,6 +78,8 @@ h1 em{font-weight:400}
 #rankings b{font:13px var(--mono)}
 #rankings .see-all{color:var(--warm);justify-content:flex-start;font-size:13px}
 #rankings .see-all::after{content:'→'}
+#seasonNote{margin:0 0 18px;color:var(--ink);font-size:15px}
+#seasonNote button{color:var(--warm);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 #facts{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:14px}
 #facts p{margin:0;font-size:15px;color:var(--ink)}
 #review .method{margin:6px 0 18px}
