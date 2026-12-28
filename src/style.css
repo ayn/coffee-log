@@ -52,6 +52,8 @@ h1 em{font-weight:400}
 .browse{max-height:55dvh;overflow:auto;overscroll-behavior:contain}
 .browse button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;text-align:left;border-top:1px solid var(--line)}
 .browse button:hover{color:var(--warm);background:var(--base)}
+.browse small{margin:1px 0 0;text-align:left}
+.browse button:has(small){padding-block:7px}
 .browse b{margin-left:auto;font:13px var(--mono);color:var(--muted)}
 #stats span+span{border-left:1px solid #2b241c38;margin-left:21px;padding-left:21px}
 #stats b{font-weight:600;color:var(--ink)}
