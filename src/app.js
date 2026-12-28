@@ -137,6 +137,7 @@ function openCoffee(a){
   'Roasted in':[a.city,a.country].filter(Boolean).join(', '),
   Variety:a.variety,Process:a.detail||a.process,Producer:a.producer,Harvest:a.harvest,
   Elevation:a.altitude,Quantity:a.quantity,
+  Released:a.releaseDate,
   Recorded:months[a.recordMonth]+' '+a.year,
   'Brew months':brewDates(a).map(m=>months[m]).join(', ')||'Month unknown',
   Source:a.source,Series:a.series!==a.roaster?a.series:''
