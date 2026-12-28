@@ -107,15 +107,23 @@
   {
     "roaster": "Coffee Groove",
     "country": "",
-    "coffee": "Inmaculada",
+    "coffee": "Inmaculada · Caturron",
     "origin": "Colombia",
-    "variety": "",
+    "variety": "Caturron",
     "process": "Natural",
     "year": 2026,
     "month": 12,
     "recordMonth": 12,
     "source": "Brew list",
-    "aliases": "Inmaculada Inmaculada natural"
+    "aliases": "Inmaculada Inmaculada natural",
+    "region": "Cauca",
+    "detail": "Anaerobic natural",
+    "farm": "Inmaculada",
+    "lotCode": "COL-0006",
+    "altitude": "1,800 m",
+    "roastDate": "November 27",
+    "quantity": "30 g",
+    "notes": "Raspberry jam, red florals, wine"
   },
   {
     "roaster": "Big Sur",
