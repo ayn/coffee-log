@@ -137,7 +137,10 @@ dialog{background:var(--surface);color:var(--ink);border-radius:20px;border:1px 
 dialog::backdrop{background:#271f1666;backdrop-filter:blur(5px)}
 dialog[open]{animation:rise .22s ease-out}
 #inside{padding:30px}
-.close{position:absolute;right:18px;top:18px;padding:6px}
+.close{position:absolute;right:13px;top:13px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
+.close:hover{color:var(--warm)}
+.close:focus-visible{outline:none;background:var(--warm);color:var(--surface)}
+@media(forced-colors:active){.close:focus-visible{outline:2px solid Highlight}}
 .detailtop{gap:14px;font:12px var(--mono);color:var(--warm);padding-right:24px}
 h2{font-size:44px;line-height:1.04;margin:17px 0 0}
 dialog p{color:#554c41;margin:8px 0 21px}
