@@ -227,26 +227,32 @@ function renderReview(records,groups){
  const shared=sets.length===3?[...sets[0]].filter(r=>sets.every(set=>set.has(r))).sort(byName.compare):[];
  const headline=el('#highlight');
  const tie=shared.length && shared.length<sets[0].size && sets.every(set=>set.size===sets[0].size);
- if(tie){
-  headline.textContent=names.format(topOrigins)+' · '+sets[0].size+' roasters each, only '+shared.length+' in common';
- }else{
-  headline.textContent=topOrigins.length?'Top origins · '+names.format(topOrigins):tally(records.length,'coffee');
+ headline.textContent=topOrigins.length?"Top origins · "+names.format(topOrigins):tally(records.length,"coffee");
+ const picks=el('#picks');
+ picks.replaceChildren();
+ function pick(title,label,action){
+  const button=document.createElement('button');
+  button.innerHTML='<small>'+esc(title)+'</small>'+esc(label);
+  button.onclick=action;
+  picks.append(button);
+ }
+ const leader=groups.roaster[0];
+ if(leader){
+  const [roaster,{count}]=leader;
+  pick('Most coffees',roaster+' · '+tally(count,'coffee'),()=>selectGroup('roaster',roaster));
+ }
+ if(year()===2026 && !usingBrews()){
+  const center=records.find(c=>c.roaster==='Center Coffee'&&c.coffee.includes('Esmeralda')&&c.process==='Natural');
+  if(center){
+   pick('Best packaging',center.roaster,()=>selectGroup('roaster',center.roaster));
+   pick('Most memorable brew',center.roaster+' · Esmeralda Noria 4NB Natural',()=>openCoffee(center));
+  }
  }
  const facts=el('#facts');
  facts.replaceChildren();
  if(tie){
   const line=document.createElement('p');
-  line.textContent=names.format(shared)+(shared.length===1?' was the only roaster':' were the only roasters')+' with coffees from all three top origins.';
-  facts.append(line);
- }
- for(const [key,other,unit] of [['origin','roaster','roaster'],['roaster','origin','origin']]){
-  const leader=groups[key][0];
-  if(!leader)continue;
-  const [top,{count}]=leader;
-  const breadth=unique(records.filter(c=>c[key]===top).map(c=>c[other]).filter(Boolean)).length;
-  if(breadth<2)continue;
-  const line=document.createElement('p');
-  line.textContent=key==='origin'?top+' led with '+count+' coffees from '+tally(breadth,unit)+'.':top+' covered '+tally(breadth,unit)+' across '+tally(count,'coffee')+'.';
+  line.textContent=names.format(topOrigins)+" each had coffees from "+sets[0].size+" roasters. "+names.format(shared)+(shared.length===1?' was the only roaster':' were the only roasters')+' with coffees from all three top origins.';
   facts.append(line);
  }
  const rankings=el('#rankings');

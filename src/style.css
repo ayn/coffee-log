@@ -67,6 +67,10 @@ h1 em{font-weight:400}
 #reviewTitle,#rankings h3{font:normal 25px/1.1 var(--display);letter-spacing:-.02em}
 #highlight,#review p,.browse small{color:var(--muted);font-size:13px;line-height:1.5}
 #review summary:hover #reviewTitle,#rankings button:hover{color:var(--warm)}
+#picks{display:flex;gap:12px 4vw;flex-wrap:wrap;margin:6px 0 18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+#picks button{text-align:left;font-size:16px;min-height:44px}
+#picks button:hover{color:var(--warm)}
+#picks small{display:block;font:11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--warm);margin-bottom:4px}
 #rankings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 4vw;padding-top:8px}
 #rankings h3{margin:0 0 10px;font-size:23px}
 #rankings button{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;min-height:38px;font-size:14px;text-align:left;overflow-wrap:anywhere}
