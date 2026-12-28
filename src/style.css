@@ -12,12 +12,11 @@ button:disabled{cursor:default;opacity:.48}
 :focus-visible,.choice:focus-within,.search:focus-within{outline:2px solid var(--warm);outline-offset:3px}
 [hidden]{display:none!important}
 .wrap{width:min(100% - 2 * var(--pad),1360px);margin:auto}
-.bar,.brand,.clock,.control,.textbtn,.tools,.right,.switch,.switch button,#stats,#stats span,.choice,.search,#filters,#facets,footer,.badge,.detailtop,.origin,.empty{display:flex;align-items:center}
+.bar,.clock,.control,.textbtn,.tools,.right,.switch,.switch button,#stats,#stats span,.choice,.search,#filters,#facets,footer,.badge,.detailtop,.origin,.empty{display:flex;align-items:center}
 .icon{flex:none;width:17px;height:17px}
 header{position:relative;z-index:2;border-bottom:1px solid #2b241c1a}
 .bar{height:73px;gap:26px}
-.brand{gap:10px;font-weight:650;letter-spacing:-.65px;font-size:19px}
-.brand svg{color:var(--warm)}
+.brand{color:var(--warm)}
 .clock{margin-left:auto;gap:9px;font:12px var(--mono);color:var(--muted)}
 .clock i,.badge i{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor}
 .clock i{color:#47714d;box-shadow:0 0 9px #66995736}
@@ -176,7 +175,7 @@ dialog select,dialog input{background:var(--base);border:1px solid var(--line);p
  :root{--pad:5vw}
  .clock,#columns,kbd{display:none}
  #share{margin-left:auto}
- .bar{height:60px;gap:8px}.brand{font-size:17px;gap:6px}.brand svg{width:30px}
+ .bar{height:60px;gap:8px}.brand{width:30px}
  .control{font-size:13px;height:34px;padding:0 12px}
  #scene{height:292px}
  #sky{width:114%;height:77%;right:-7%;bottom:-4%}
