@@ -248,6 +248,12 @@ function renderReview(records,groups){
    pick('Most memorable brew',center.roaster+' · Esmeralda Noria 4NB Natural',()=>openCoffee(center));
   }
  }
+ const seasonNote=el("#seasonNote");
+ seasonNote.hidden=year()!==2026||usingBrews();
+ if(!seasonNote.hidden){
+  seasonNote.innerHTML='<button>Aviary</button> ranks high because I subscribed to the 2026 season. I picked up all 12 releases (#022–033), plus #018 from the HYUNAH Advent calendar.';
+  seasonNote.querySelector("button").onclick=()=>selectGroup("roaster","Aviary");
+ }
  const facts=el('#facts');
  facts.replaceChildren();
  if(tie){
