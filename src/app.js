@@ -29,6 +29,8 @@ const norm=s=>String(s).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCa
 const months=['Unknown','January','February','March','April','May','June','July','August','September','October','November','December'];
 const coffees=JSON.parse(el('#dataset').textContent);
 const pageURL=new URL(location.href), params=pageURL.searchParams;
+// Keep links shared with the previous variety spelling working.
+if(params.has('variety'))params.set('variety',params.get('variety').replace(/Geisha/g,'Gesha'));
 const query=el('input[type=search]'), dialog=el('dialog'),results=el('#results');
 const byName=new Intl.Collator('en',{sensitivity:'base',numeric:true});
 const unique=xs=>[...new Set(xs)];
@@ -218,16 +220,25 @@ function renderReview(records,groups){
  review.hidden=!records.length;
  if(review.hidden)return;
  el('#reviewTitle').textContent=year()+' in review';
- const [name]=groups.variety[0]||[];
- const family=name&&norm(name)==='geisha';
- const lots=name?records.filter(c=>family?norm(c.variety).split(/\W+/).includes('geisha'):c.variety===name):[];
- const origins=unique(lots.map(c=>c.origin).filter(Boolean)).length;
- const roasters=unique(lots.map(c=>c.roaster)).length;
  const tally=(n,unit)=>n+' '+unit+(n===1?'':'s');
- const label=family?'Geisha (including selections)':name;
- el('#highlight').textContent=name?label+' · '+tally(lots.length,'coffee')+' from '+tally(origins,'origin')+' and '+tally(roasters,'roaster'):'';
+ const topOrigins=groups.origin.slice(0,3).map(([name])=>name);
+ const names=new Intl.ListFormat('en');
+ const sets=topOrigins.map(origin=>new Set(records.filter(c=>c.origin===origin).map(c=>c.roaster)));
+ const shared=sets.length===3?[...sets[0]].filter(r=>sets.every(set=>set.has(r))).sort(byName.compare):[];
+ const headline=el('#highlight');
+ const tie=shared.length && shared.length<sets[0].size && sets.every(set=>set.size===sets[0].size);
+ if(tie){
+  headline.textContent=names.format(topOrigins)+' · '+sets[0].size+' roasters each, only '+shared.length+' in common';
+ }else{
+  headline.textContent=topOrigins.length?'Top origins · '+names.format(topOrigins):tally(records.length,'coffee');
+ }
  const facts=el('#facts');
  facts.replaceChildren();
+ if(tie){
+  const line=document.createElement('p');
+  line.textContent=names.format(shared)+(shared.length===1?' was the only roaster':' were the only roasters')+' with coffees from all three top origins.';
+  facts.append(line);
+ }
  for(const [key,other,unit] of [['origin','roaster','roaster'],['roaster','origin','origin']]){
   const leader=groups[key][0];
   if(!leader)continue;
