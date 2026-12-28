@@ -1329,6 +1329,20 @@
   },
   {
     "roaster": "delicate coffee roasters",
+    "coffee": "Alo – Safo Zero Ferm",
+    "year": 2026,
+    "recordMonth": 11,
+    "month": null,
+    "origin": "Ethiopia",
+    "variety": "",
+    "process": "Zero fermentation",
+    "detail": "Zero fermentation",
+    "country": "United States",
+    "source": "Order",
+    "city": "Chicago"
+  },
+  {
+    "roaster": "delicate coffee roasters",
     "coffee": "Alo – Safo",
     "year": 2026,
     "recordMonth": 11,
@@ -1337,8 +1351,24 @@
     "variety": "",
     "process": "",
     "detail": "",
-    "country": "",
-    "source": "Order"
+    "country": "United States",
+    "source": "Order",
+    "city": "Chicago"
+  },
+  {
+    "roaster": "delicate coffee roasters",
+    "coffee": "Danche Chelbesa",
+    "year": 2026,
+    "recordMonth": 12,
+    "month": null,
+    "origin": "Ethiopia",
+    "variety": "JARC 74110, 74112",
+    "process": "Washed",
+    "detail": "Washed",
+    "country": "United States",
+    "source": "Order",
+    "city": "Chicago",
+    "region": "Gedeb, Gedeo"
   },
   {
     "roaster": "Aviary",
