@@ -30,3 +30,17 @@ test('the web build resolves all fonts and the offline copy embeds them',()=>{
  assert.equal(offline.match(/data:font\/woff2;base64/g).length,files.length);
  assert(!offline.includes('url(fonts/'));
 });
+
+test('both HYUNAH calendars are complete and brewed once per slot',()=>{
+ const calendar=source.filter(c=>c.year===2026&&c.calendar);
+ const slots=new Set();
+ for(const [track,total] of [['clean',15],['processed',10]]){
+  for(let n=1;n<=total;n++)slots.add('https://hyunah.club/advent2026-'+track+'-'+n);
+ }
+ for(const coffee of calendar){
+  assert.ok(slots.delete(coffee.calendar),coffee.coffee);
+  assert.ok(coffee.brewMonths?.includes(12)||coffee.month===12);
+  assert.ok(coffee.process && coffee.variety && coffee.origin);
+ }
+ assert.equal(slots.size,0);
+});
