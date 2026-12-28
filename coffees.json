@@ -253,14 +253,14 @@
   },
   {
     "roaster": "SEY",
-    "coffee": "Decaf",
+    "coffee": "Huila Decaffeinated",
     "country": "United States",
-    "origin": "",
+    "origin": "Colombia",
     "year": 2026,
     "recordMonth": 3,
     "month": null,
-    "process": "",
-    "variety": "",
+    "process": "Washed",
+    "variety": "Caturra, Castillo, V. Colombia",
     "source": "Personal",
     "city": "Brooklyn",
     "quantity": "4 lb",
@@ -275,8 +275,9 @@
       10,
       12
     ],
-    "detail": "Decaffeinated",
-    "aliases": "decaf decaffeinated"
+    "detail": "Washed · Ethyl acetate decaf",
+    "aliases": "decaf decaffeinated San Agustín",
+    "region": "Huila"
   },
   {
     "roaster": "Cofolio",
@@ -620,12 +621,14 @@
     "year": 2026,
     "recordMonth": 5,
     "month": null,
-    "origin": "",
-    "variety": "",
-    "process": "",
-    "detail": "Decaf",
+    "origin": "Colombia",
+    "variety": "Caturra, Castillo, V. Colombia",
+    "process": "Decaf",
+    "detail": "Sugarcane EA decaf",
     "country": "United States",
-    "source": "Group buy"
+    "source": "Group buy",
+    "region": "Huila",
+    "aliases": "Santa Maria Pitalito ethyl acetate"
   },
   {
     "roaster": "Goût & Co",
