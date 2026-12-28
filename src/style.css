@@ -59,6 +59,33 @@ h1 em{font-weight:400}
 .log-note a:hover{color:var(--ink)}
 @media(max-width:880px){.log-note{grid-template-columns:1fr;gap:8px;font-size:14px;padding:16px 0}}
 .tools,footer{justify-content:space-between}
+#review{border-bottom:1px solid var(--line)}
+#review summary{display:flex;align-items:center;gap:20px;padding:15px 0;cursor:pointer;list-style:none}
+#review summary::-webkit-details-marker{display:none}
+#review summary::after{content:'+';margin-left:auto;font:22px var(--mono);color:var(--warm)}
+#review[open] summary::after{content:'−'}
+#reviewTitle,#rankings h3{font:normal 25px/1.1 var(--display);letter-spacing:-.02em}
+#highlight,#review p,.browse small{color:var(--muted);font-size:13px;line-height:1.5}
+#review summary:hover #reviewTitle,#rankings button:hover{color:var(--warm)}
+#rankings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 4vw;padding-top:8px}
+#rankings h3{margin:0 0 10px;font-size:23px}
+#rankings button{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;min-height:38px;font-size:14px;text-align:left;overflow-wrap:anywhere}
+#rankings button:not(.see-all){background:linear-gradient(to right,var(--warm) var(--share),var(--line) var(--share)) left bottom/100% 2px no-repeat;padding-block:6px}
+#rankings b{font:13px var(--mono)}
+#rankings .see-all{color:var(--warm);justify-content:flex-start;font-size:13px}
+#rankings .see-all::after{content:'→'}
+#facts{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:14px}
+#facts p{margin:0;font-size:15px;color:var(--ink)}
+#review .method{margin:6px 0 18px}
+.browse small{display:block}
+@media(max-width:1000px){#rankings{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ #review summary{display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+ #review summary::after{grid-area:1/2}
+ #highlight{grid-column:1/-1}
+ #rankings button{min-height:44px}
+}
+@media(max-width:540px){#rankings{grid-template-columns:1fr;gap:14px}}
 .tools{margin:12px 0 20px;border-bottom:1px solid var(--line);height:56px}
 .switch button,.textbtn{gap:7px;color:var(--muted);font-weight:500}
 #mode{align-self:stretch;gap:28px}
