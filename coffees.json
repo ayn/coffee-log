@@ -2389,5 +2389,39 @@
     "altitude": "1,910 m",
     "variety": "",
     "detail": "Washed · Darkroom dried"
+  },
+  {
+    "roaster": "Norml",
+    "country": "United States",
+    "origin": "Panama",
+    "region": "Chiriquí",
+    "variety": "Geisha",
+    "process": "Washed",
+    "detail": "Washed",
+    "quantity": "50 g",
+    "year": 2026,
+    "recordMonth": 3,
+    "month": null,
+    "roastDate": "March 11, 2026",
+    "source": "Order",
+    "aliases": "norml coffee ppl Gesha",
+    "coffee": "Janson Lot 986"
+  },
+  {
+    "roaster": "Norml",
+    "country": "United States",
+    "origin": "Panama",
+    "region": "Chiriquí",
+    "variety": "Geisha",
+    "process": "Washed",
+    "detail": "Washed",
+    "quantity": "50 g",
+    "year": 2026,
+    "recordMonth": 3,
+    "month": null,
+    "roastDate": "March 11, 2026",
+    "source": "Order",
+    "aliases": "norml coffee ppl Gesha",
+    "coffee": "Bambito"
   }
 ]
