@@ -152,7 +152,7 @@ function openCoffee(a){
  const fields={
   'Origin':[a.region,a.origin].filter(Boolean).join(', '),
   'Roasted in':[a.city,a.country].filter(Boolean).join(', '),
-  Variety:a.variety,Process:a.detail||a.process,Producer:a.producer,Harvest:a.harvest,
+  Variety:a.variety,Process:a.detail||a.process,Producer:a.producer,Harvest:a.harvestMonth?months[a.harvestMonth]+" "+a.harvest:a.harvest,
   Farm:a.farm,'Lot code':a.lotCode,Elevation:a.altitude,Quantity:a.quantity,
   Roasted:a.roastDate,'Tasting notes':a.notes,
   Released:a.releaseDate,

@@ -2383,12 +2383,16 @@
     "month": null,
     "source": "Personal",
     "process": "Washed",
-    "coffee": "Neto · La Margarita",
+    "coffee": "Neto · La Margarita Reserve Lot",
     "producer": "Neto",
     "region": "Ocobamba, La Convención, Cusco",
     "altitude": "1,910 m",
-    "variety": "",
-    "detail": "Washed · Darkroom dried"
+    "variety": "Sidra",
+    "detail": "Washed · 60 hours in barrels, then 18 days of darkroom drying",
+    "farm": "La Margarita",
+    "harvest": 2025,
+    "harvestMonth": 10,
+    "notes": "Blackcurrant, clementine, lemon zest, soft ginger"
   },
   {
     "roaster": "Norml",
