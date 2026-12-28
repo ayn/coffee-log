@@ -40,7 +40,15 @@ time{color:#433a31}
 h1,h2{font:normal clamp(76px,7.25vw,117px)/1 var(--display);font-synthesis:none;letter-spacing:-.037em;margin:15px 0 27px;color:var(--ink)}
 h1 em{font-weight:400}
 #stats{gap:0;color:#554c41;font-size:16px}
-#stats span{gap:5px}
+#stats span,#stats button{gap:5px}
+#more + a{margin-top:10px;width:fit-content}
+#stats button{display:flex;align-items:center;color:inherit;min-height:32px;margin:-5px 0}
+#stats button:hover,#stats button:hover b{color:var(--warm)}
+#stats button b{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--warm)}
+.browse{max-height:55dvh;overflow:auto;overscroll-behavior:contain}
+.browse button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;text-align:left;border-top:1px solid var(--line)}
+.browse button:hover{color:var(--warm);background:var(--base)}
+.browse b{margin-left:auto;font:13px var(--mono);color:var(--muted)}
 #stats span+span{border-left:1px solid #2b241c38;margin-left:21px;padding-left:21px}
 #stats b{font-weight:600;color:var(--ink)}
 #stats .icon{color:var(--warm);margin-right:5px;width:19px;height:19px}
@@ -167,7 +175,7 @@ dialog select,dialog input{background:var(--base);border:1px solid var(--line);p
  h1{font-size:clamp(43px,11.1vw,70px);margin:9px 0 0}
  #stats{margin-top:auto;font-size:13px;letter-spacing:-.01em}
  #stats .icon{width:15px;height:15px;margin-right:2px}
- #stats span{gap:4px}#stats span+span{margin-left:9px;padding-left:9px}
+ #stats span,#stats button{gap:4px}#stats span+span{margin-left:9px;padding-left:9px}
  #motion{bottom:25%;right:5%;width:28px;height:28px}
  .tools{height:49px;margin:0 0 15px}
  #mode{gap:16px}#mode button{font-size:14px;gap:5px}#mode b{padding:0 5px}

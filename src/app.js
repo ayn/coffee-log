@@ -157,15 +157,59 @@ function openCoffee(a){
   Source:a.source,Series:a.series!==a.roaster?a.series:''
  };
  modal('<div class="detailtop">'+tile(a)+esc(a.series||a.roaster)+'</div><h2>'+esc(a.coffee)+'</h2><p>'+esc(a.roaster)+'</p><dl>'+Object.entries(fields).filter(([,v])=>v).map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl><button class="control" id="more">More from '+esc(a.roaster)+'</button>');
+ if(a.calendar){
+  const link=document.createElement('a');
+  link.href=a.calendar;link.textContent='HYUNAH lot notes ↗';
+  link.className='control';link.target='_blank';link.rel='noopener noreferrer';
+  el('#more').after(link);
+ }
  el('#more').onclick=()=>{dialog.close();clearFilters();update('roaster',a.roaster);render()};
+}
+function showIndex(key,counts){
+ modal('<h2>'+(key==='origin'?'Origins':'Roasters')+'</h2><p>'+year()+' · Select a name to filter the log.</p><div class="browse"></div>');
+ const list=el('.browse');
+ for(const [name,{count,country}] of [...counts].sort(([a],[b])=>a.localeCompare(b,'en',{sensitivity:'base'}))){
+  const button=document.createElement('button');
+  const flag=flags[country]||'';
+  button.innerHTML='<span aria-hidden="true">'+flag+'</span>'+esc(name)+'<b>'+count+'</b>';
+  button.onclick=()=>{
+   dialog.close();
+   update(key,name);
+   render();
+   el('#active button').focus();
+  };
+  list.append(button);
+ }
 }
 function render(){
  const inYear=setForYear(),cards=params.get('view')==='grid';
  const yearBox=el('.yearbox');
  const missingYear=!years.includes(year());
  yearBox.replaceChildren(choose('year','Year',missingYear?[year(),...years]:years));
- const stats=[['bean',inYear.length,'coffee'],['globe',unique(inYear.map(x=>x.origin).filter(Boolean)).length,'origin'],['flame',unique(inYear.map(x=>x.roaster)).length,'roaster']];
- el('#stats').innerHTML=stats.map(([ic,n,t])=>'<span>'+icon(ic)+'<b>'+n+'</b> '+t+(n===1?'':'s')+'</span>').join('');
+ const stats=el('#stats');
+ stats.replaceChildren();
+ for(const [ic,key] of [['bean','coffee'],['globe','origin'],['flame','roaster']]){
+  const counts=new Map();
+  if(key!=='coffee'){
+   for(const c of inYear){
+    if(!c[key])continue;
+    const group=counts.get(c[key])||{count:0,country:key==='origin'?c.origin:c.country};
+    group.count++;
+    counts.set(c[key],group);
+   }
+  }
+  const n=key==='coffee'?inYear.length:counts.size;
+  const label=key+(n===1?'':'s');
+  const stat=document.createElement('span');
+  const control=counts.size?document.createElement('button'):stat;
+  control.innerHTML=icon(ic)+'<b>'+n+'</b> '+label;
+  if(counts.size){
+   control.setAttribute('aria-haspopup','dialog');
+   control.onclick=()=>showIndex(key,counts);
+   stat.append(control);
+  }
+  stats.append(stat);
+ }
  const brewMode=usingBrews();
  controls('#mode',[['All coffees','All coffees <b>'+coffees.filter(a=>a.year===year()).length+'</b>',!brewMode],['Brew months','Brew months',brewMode]],mode=>{
   update('dates',mode==='Brew months'?'brew':'');update('month','');render();
