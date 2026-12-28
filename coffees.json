@@ -2346,5 +2346,40 @@
     "month": null,
     "recordMonth": 12,
     "source": "Personal"
+  },
+  {
+    "roaster": "SEY",
+    "country": "United States",
+    "city": "Brooklyn",
+    "origin": "Peru",
+    "year": 2026,
+    "recordMonth": 7,
+    "month": null,
+    "source": "Personal",
+    "process": "Washed",
+    "coffee": "Samuel Aragon · Caminos del Inka",
+    "producer": "Samuel Aragon",
+    "variety": "Geisha",
+    "aliases": "Gesha Aragón",
+    "region": "Santa Teresa, La Convención, Cusco",
+    "altitude": "2,020 m",
+    "detail": "Washed"
+  },
+  {
+    "roaster": "SEY",
+    "country": "United States",
+    "city": "Brooklyn",
+    "origin": "Peru",
+    "year": 2026,
+    "recordMonth": 7,
+    "month": null,
+    "source": "Personal",
+    "process": "Washed",
+    "coffee": "Neto · La Margarita",
+    "producer": "Neto",
+    "region": "Ocobamba, La Convención, Cusco",
+    "altitude": "1,910 m",
+    "variety": "",
+    "detail": "Washed · Darkroom dried"
   }
 ]
