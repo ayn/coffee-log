@@ -24,7 +24,7 @@ test('both versions include the same valid coffee records and executable scripts
  }
 });
 test('the web build resolves all fonts and the offline copy embeds them',()=>{
- const files=Array.from(site.matchAll(/url\((fonts\/[^)]+)\)/g),m=>m[1]);
+ const files=Array.from(site.matchAll(/url\(\/(fonts\/[^)]+)\)/g),m=>m[1]);
  assert.equal(files.length,4);
  for(const f of files)assert(existsSync('site/'+f));
  assert.equal(offline.match(/data:font\/woff2;base64/g).length,files.length);
