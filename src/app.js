@@ -192,7 +192,7 @@ function breakdown(records,key){
  for(const c of records){
   for(const name of labelsFor(c,key)){
    if(name==='Unknown')continue;
-   if(!groups.has(name))groups.set(name,{count:0,country:c.country});
+   if(!groups.has(name))groups.set(name,{count:0,country:key==='roaster'?c.country:undefined});
    const group=groups.get(name);
    if(key==='country'){
     group.roasters??=new Set();
@@ -217,7 +217,7 @@ function showIndex(key,rows){
  const list=el('.browse');
  for(const [name,{count,country,roasters}] of rows){
   const button=document.createElement('button');
-  const flag=flags[key==='origin'||key==='country'?name:country]||'';
+  const flag=key==='roaster'?flags[country]:key==='origin'||key==='country'?flags[name]:undefined;
   const note=roasters?[...roasters].sort(byName.compare).join(', '):key==='roaster'?country||'Unconfirmed':'';
   button.innerHTML=(flag?'<span aria-hidden="true">'+flag+'</span>':'')+'<span>'+esc(name)+(note?'<small>'+esc(note)+'</small>':'')+'</span><b>'+count+'</b>';
   button.onclick=()=>selectGroup(key,name);
